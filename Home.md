@@ -52,7 +52,7 @@
 ##### Inj.End(func,inj_code)
 Вставить новый код `inj_code` в конец функции `func`
 
-##### Inj.Before(func,,inj_code)
+##### Inj.Before(func,before_str,inj_code)
 Вставить новый код `inj_code` в функцию `func` перед строкой `before_str`
 
 ##### Inj.After(func,after_str,inj_code)
