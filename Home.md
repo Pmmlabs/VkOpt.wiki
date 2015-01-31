@@ -179,25 +179,23 @@ VkOpt состоит из двух вспомогательных скрипто
 if (!window.vkopt_plugins) vkopt_plugins={};
 (function(){
    var PLUGIN_ID = 'vkmyplugin';
-   var PLUGIN_NAME = 'vk my test plugin';   
-   var ADDITIONAL_CSS='';
 
    vkopt_plugins[PLUGIN_ID]={
-      Name:PLUGIN_NAME,
-      css:ADDITIONAL_CSS,
-   // FUNCTIONS
-      init:             function();                        // При подключении плагина к Вкопту
-      onLocation:       function(nav_obj,cur_module_name); // При переходе на новую страницу. nav_obj - ссылка на nav.objLoc, cur_module_name - ссылка на cur.module
-      onLibFiles:       function(file_name);               // При подключении скрипта. file_name - имя файла (например, feed.js)
-      onStorage :       function(command_id,command_obj);  // не реализован
-      processLinks:     function(link);                    // При появлении на странице новой ссылки. link - элемент тэга 'a'.
-      processNode:      function(node, is_lite);           // При появлении нового элемента (?). node - этот элемент, а если не определен, значит надо обрабатывать весь документ. is_lite - определен и истинен, когда вызов идет из vkProcessNodeLite (что значит на деле - не знаю).
-      pvActions:        function(photo_data); ||  String    //PHOTOVIEWER_ACTIONS. не оч понятно
-      albumActions:     function(oid,aid); || Array with items. Example  [{l:'Link1', onClick:Link1Func},{l:'Link2', onClick:Link2Func}]
-      videosActions:    see "albumActions"
-      vidActLinks:      function(video_data,links_array); ||  String.   video_data may contain iframe url
-      onResponseAnswer: function(answer,url,params); 'answer' is array. modify only array items
-      UserMenuItems:    function(uid) || string
+      Name:             'vk my test plugin',
+      css:              '',   // дополнительный CSS
+      // ФУНКЦИИ
+      init:             function(){},                        // При подключении плагина к Вкопту
+      onLocation:       function(nav_obj,cur_module_name){}, // При переходе на новую страницу. nav_obj - ссылка на nav.objLoc, cur_module_name - ссылка на cur.module
+      onLibFiles:       function(file_name){},               // При подключении скрипта. file_name - имя файла (например, feed.js)
+      onStorage :       function(command_id,command_obj){},  // не реализован
+      processLinks:     function(link){},                    // При появлении на странице новой ссылки. link - элемент тэга 'a'.
+      processNode:      function(node, is_lite){},           // При появлении нового элемента (?). node - этот элемент, а если не определен, значит надо обрабатывать весь документ. is_lite - определен и истинен, когда вызов идет из vkProcessNodeLite (что значит на деле - не знаю).
+      pvActions:        function(photo_data){},/* ||  String */    //PHOTOVIEWER_ACTIONS. не оч понятно
+      albumActions:     function(oid,aid){},                 // || Array with items. Example  [{l:'Link1', onClick:Link1Func},{l:'Link2', onClick:Link2Func}]
+      videosActions:    function(){},                          //see "albumActions"
+      vidActLinks:      function(video_data,links_array){},  // ||  String.   video_data may contain iframe url
+      onResponseAnswer: function(answer,url,params){},       // 'answer' is array. modify only array items
+      UserMenuItems:    function(uid){} /* || string */
    };
    if (window.vkopt_ready) vkopt_plugin_run(PLUGIN_ID);
 })();
