@@ -195,7 +195,7 @@ if (!window.vkopt_plugins) vkopt_plugins={};
       albumActions:     function(oid,aid){},                 // || Array with items. Example  [{l:'Link1', onClick:Link1Func},{l:'Link2', onClick:Link2Func}]
       videosActions:    function(){},                          //see "albumActions"
       vidActLinks:      function(video_data,links_array){},  // ||  String.   video_data may contain iframe url
-      onResponseAnswer: function(answer,url,params){},       // 'answer' is array. modify only array items
+      onResponseAnswer: function(answer,url,params){},       // При асинхронном запросе. answer - массив (например, подгруженный HTML и какая-нибудь инфа в массиве), url - относительный url запроса, params - объект с параметрами
       UserMenuItems:    function(uid){} /* || string */
    };
    if (window.vkopt_ready) vkopt_plugin_run(PLUGIN_ID);
