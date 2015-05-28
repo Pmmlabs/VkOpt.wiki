@@ -118,6 +118,9 @@
 
 ##### Inj.After(func,after_str,inj_code)
 Вставить новый код `inj_code` в функцию `func` после строки `after_str`
+
+##### Inj.Replace(func,replace_str,inj_code)
+Вставить новый код `inj_code` в функцию `func` вместо строки `replace_str`
 ***
 
 ## Принцип организации работы расширения
