@@ -50,6 +50,7 @@
 <br>`ENABLE_CACHE` включает кеширование сетевых запросов (только к ВКонтакте), таким образом ускоряя многие функции. Ломает функцию <kbd>UserOnlineStatus</kbd> на https соединении.
 <br>`VIDEO_PLAYER_DBG_ON` включает режим отладки видеоплеера.
 <br>`LOAD_HEADERS_BY_HEAD_REQ` меняет способ получения только заголовков ответа через функцию <kbd>XFR.post()</kbd>, с метода HEAD на метод GET c Range: bytes=0-1 . Т.е. затрагивает только функцию получения размера mp3.
+<br>`PHOTO_FEATURE` включает фичу, при которой по щелчку на "Фотография 1 из 40" переключается режим "подгонять/не подгонять фото в просмотрщике по высоте под высоту видимой области". Т.е. вертикальные фотки будут крупнее и не будут полностью помещаться в экран.
 
 ## Функции, доступные в VkOpt-e
 ##### vk_aj.get(url, callback)
@@ -197,12 +198,12 @@ if (!window.vkopt_plugins) vkopt_plugins={};
       onStorage :       function(command_id,command_obj){},  // не реализован
       processLinks:     function(link){},                    // При появлении на странице новой ссылки. link - элемент тэга 'a'.
       processNode:      function(node, is_lite){},           // При появлении нового элемента (?). node - этот элемент, а если не определен, значит надо обрабатывать весь документ. is_lite - определен и истинен, когда вызов идет из vkProcessNodeLite (что значит на деле - не знаю).
-      pvActions:        function(photo_data){},/* ||  String */    //PHOTOVIEWER_ACTIONS. не оч понятно
-      albumActions:     function(oid,aid){},                 // || Array with items. Example  [{l:'Link1', onClick:Link1Func},{l:'Link2', onClick:Link2Func}]
-      videosActions:    function(){},                          //see "albumActions"
-      vidActLinks:      function(video_data,links_array){},  // ||  String.   video_data may contain iframe url
+      pvActions:        function(photo_data){},              // Функция или строка. Действия, выполняемые при открытии просмотрщика фотографий.
+      albumActions:     function(oid,aid){},                 // Дополнительные пункты меню "действия" при открытии страницы альбома. Функция, возвращающая массив, либо просто этот массив: [{l:'Link1', onClick:Link1Func},{l:'Link2', onClick:Link2Func}]
+      videosActions:    function(){},                        // Действия, выполняемые при открытии просмотрщика видео.
+      vidActLinks:      function(video_data,links_array){},  // Дополнительные пункты меню "действия" при открытии видео. Функция или строка.   video_data может содержать iframe url
       onResponseAnswer: function(answer,url,params){},       // При асинхронном запросе. answer - массив (например, подгруженный HTML и какая-нибудь инфа в массиве), url - относительный url запроса, params - объект с параметрами
-      UserMenuItems:    function(uid){} /* || string */
+      UserMenuItems:    function(uid){}                      // Функция или строка. Позволяет добавить в юзер-меню (которое по стрелочке около имени) новые пункты.
    };
    if (window.vkopt_ready) vkopt_plugin_run(PLUGIN_ID);
 })();
